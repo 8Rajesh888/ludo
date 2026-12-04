@@ -15,10 +15,30 @@ const players = [
     homeRow: 0,
     homeCol: 0,
     tokens: [
-      { position: -1 },
-      { position: -1 },
-      { position: -1 },
-      { position: -1 },
+      {
+        id: 0,
+        playerId: "red",
+        status: "home",
+        stepsMoved: -1
+      },
+      {
+        id: 0,
+        playerId: "red",
+        status: "home",
+        stepsMoved: -1
+      },
+      {
+        id: 0,
+        playerId: "red",
+        status: "home",
+        stepsMoved: -1
+      },
+      {
+        id: 0,
+        playerId: "red",
+        status: "home",
+        stepsMoved: -1
+      },
     ],
   },
   {
@@ -27,10 +47,30 @@ const players = [
     homeRow: 0,
     homeCol: 9,
     tokens: [
-      { position: -1 },
-      { position: -1 },
-      { position: -1 },
-      { position: -1 },
+      {
+        id: 0,
+        playerId: "green",
+        status: "home",
+        stepsMoved: -1
+      },
+      {
+        id: 0,
+        playerId: "green",
+        status: "home",
+        stepsMoved: -1
+      },
+      {
+        id: 0,
+        playerId: "green",
+        status: "home",
+        stepsMoved: -1
+      },
+      {
+        id: 0,
+        playerId: "green",
+        status: "home",
+        stepsMoved: -1
+      },
     ],
   },
   {
@@ -39,10 +79,30 @@ const players = [
     homeRow: 9,
     homeCol: 0,
     tokens: [
-      { position: -1 },
-      { position: -1 },
-      { position: -1 },
-      { position: -1 },
+      {
+        id: 0,
+        playerId: "yellow",
+        status: "home",
+        stepsMoved: -1
+      },
+      {
+        id: 0,
+        playerId: "yellow",
+        status: "home",
+        stepsMoved: -1
+      },
+      {
+        id: 0,
+        playerId: "yellow",
+        status: "home",
+        stepsMoved: -1
+      },
+      {
+        id: 0,
+        playerId: "yellow",
+        status: "home",
+        stepsMoved: -1
+      },
     ],
   },
   {
@@ -51,10 +111,30 @@ const players = [
     homeRow: 9,
     homeCol: 9,
     tokens: [
-      { position: -1 },
-      { position: -1 },
-      { position: -1 },
-      { position: -1 },
+      {
+        id: 0,
+        playerId: "blue",
+        status: "home",
+        stepsMoved: -1
+      },
+      {
+        id: 0,
+        playerId: "blue",
+        status: "home",
+        stepsMoved: -1
+      },
+      {
+        id: 0,
+        playerId: "blue",
+        status: "home",
+        stepsMoved: -1
+      },
+      {
+        id: 0,
+        playerId: "blue",
+        status: "home",
+        stepsMoved: -1
+      },
     ],
   },
 ];
@@ -62,7 +142,7 @@ const players = [
 function getTokenPosition(player, token) {
   const route = chart.getPlayerRoute(player.id);
 
-  return route[token.position];
+  return route[token.stepsMoved];
 }
 
 const homePositions = [
@@ -72,13 +152,10 @@ const homePositions = [
   [128, 128],
 ];
 
-function moveTokenOut(playerIndex, tokenIndex) {
+function moveTokenOut(playerIndex, tokenIndex, diceValue) {
   const player = players[playerIndex];
   const token = player.tokens[tokenIndex];
-  token.position = token.position + 1;
-  // if (token.position === -1) {
-  //   token.position = 0;
-  // }
+  token.stepsMoved = token.stepsMoved + diceValue;
 }
 
 function drawHomeToken(x, y, color) {
@@ -99,7 +176,7 @@ function drawTokens() {
     for (let i = 0; i < player.tokens.length; i++) {
       const token = player.tokens[i];
 
-      if (token.position === -1) {
+      if (token.stepsMoved === -1) {
         const [offsetX, offsetY] = homePositions[i];
 
         drawHomeToken(
@@ -108,7 +185,7 @@ function drawTokens() {
           player.color
         );
       }
-      else if (token.position >= 0) {
+      else if (token.stepsMoved >= 0) {
         const cell = getTokenPosition(player, token);
 
         const x = chart.getCellCenter(cell.row, cell.col).x;
