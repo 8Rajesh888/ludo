@@ -155,7 +155,12 @@ const homePositions = [
 function moveTokenOut(playerIndex, tokenIndex, diceValue) {
   const player = players[playerIndex];
   const token = player.tokens[tokenIndex];
-  token.stepsMoved = token.stepsMoved + diceValue;
+  if (token.status === "home" && diceValue === 6) {
+    token.stepsMoved = 0;
+    token.status = "active";
+  } else if (token.status === "active") {
+    token.stepsMoved = token.stepsMoved + diceValue;
+  }
 }
 
 function drawHomeToken(x, y, color) {
