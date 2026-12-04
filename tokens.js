@@ -193,6 +193,7 @@ function drawTokens() {
           player.color
         );
       }
+
       else if (token.stepsMoved >= 0) {
         const cell = getTokenPosition(player, token);
         if (token.status === "active") {
@@ -215,4 +216,5 @@ function drawTokens() {
 module.exports = {
   drawTokens,
   moveTokenOut,
+  players,
 };

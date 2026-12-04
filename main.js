@@ -2,6 +2,7 @@ const r = require("raylib");
 const d = require("./dice");
 const c = require("./chart");
 const t = require("./tokens");
+const g = require("./game");
 
 const screen = {
   width: 800,
@@ -12,6 +13,9 @@ const setup = function () {
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(screen.width, screen.height, "Classic Ludo Game");
   r.SetTargetFPS(60);
+
+  const game = g.game;
+  return { game }
 };
 
 const draw = function () {
@@ -31,17 +35,23 @@ const draw = function () {
   r.EndDrawing();
 };
 
-const update = function () {
+const update = function (w) {
+  if (r.IsKeyPressed(r.KEY_SPACE)) {
+    w.game = g.update();
+    console.log(w.game);
+
+  }
+
   const diceValue = d.updateDice();
   if (diceValue) {
-    t.moveTokenOut(2, 3, diceValue);
+    t.moveTokenOut(w.game.currentPlayerIndex, 3, diceValue);
   }
 };
 
-const loop = function () {
+const loop = function (w) {
   while (!r.WindowShouldClose()) {
-    update();
-    draw();
+    update(w);
+    draw(w);
   }
 };
 
@@ -50,8 +60,8 @@ const end = function () {
 };
 
 const main = function () {
-  setup();
-  loop();
+  const w = setup();
+  loop(w);
   end();
 };
 
