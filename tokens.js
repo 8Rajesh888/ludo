@@ -158,7 +158,10 @@ function moveTokenOut(playerIndex, tokenIndex, diceValue) {
   if (token.status === "home" && diceValue === 6) {
     token.stepsMoved = 0;
     token.status = "active";
-  } else if (token.status === "active") {
+  } else if (token.stepsMoved > 52) {
+    token.status = "finished";
+  }
+  else if (token.status === "active") {
     token.stepsMoved = token.stepsMoved + diceValue;
   }
 }
@@ -192,12 +195,13 @@ function drawTokens() {
       }
       else if (token.stepsMoved >= 0) {
         const cell = getTokenPosition(player, token);
+        if (token.status === "active") {
+          const x = chart.getCellCenter(cell.row, cell.col).x;
+          const y = chart.getCellCenter(cell.row, cell.col).y;
 
-        const x = chart.getCellCenter(cell.row, cell.col).x;
-        const y = chart.getCellCenter(cell.row, cell.col).y;
-
-        r.DrawCircle(x, y, 15, player.color);
-        r.DrawCircleLines(x, y, 15, r.BLACK);
+          r.DrawCircle(x, y, 15, player.color);
+          r.DrawCircleLines(x, y, 15, r.BLACK);
+        }
       }
 
     }

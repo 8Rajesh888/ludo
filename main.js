@@ -34,7 +34,7 @@ const draw = function () {
 const update = function () {
   const diceValue = d.updateDice();
   if (diceValue) {
-    t.moveTokenOut(0, 0, diceValue);
+    t.moveTokenOut(2, 3, diceValue);
   }
 };
 
