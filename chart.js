@@ -75,7 +75,7 @@ const FinishCells = {
   blue: { row: 7, col: 8 },
   yellow: { row: 8, col: 7 },
   green: { row: 6, col: 7 },
-}
+};
 
 const homeLanes = {
   red: [
@@ -141,13 +141,23 @@ function getCellCenter(row, col) {
 }
 
 const drawStarCell = (cell) => {
-  r.DrawRing({ x: boardX + cell.col * cellSize + cellSize / 2, y: boardY + cell.row * cellSize + cellSize / 2 }, 12, 15, 0, 360, 0, r.GRAY);
-}
-
+  r.DrawRing(
+    {
+      x: boardX + cell.col * cellSize + cellSize / 2,
+      y: boardY + cell.row * cellSize + cellSize / 2,
+    },
+    12,
+    15,
+    0,
+    360,
+    0,
+    r.GRAY,
+  );
+};
 
 const drawStarCells = () => {
-  starCells.forEach(drawStarCell)
-}
+  starCells.forEach(drawStarCell);
+};
 
 function drawHome(row, col, color) {
   const x = boardX + col * cellSize;
@@ -160,7 +170,7 @@ function drawHome(row, col, color) {
     y + cellSize,
     4 * cellSize,
     4 * cellSize,
-    r.BLANK,
+    r.WHITE,
   );
 }
 
@@ -212,8 +222,6 @@ function getPlayerRoute(playerId) {
   const startIndex = startIndices[playerId];
   const homeLane = homeLanes[playerId];
 
-
-
   const route = [];
 
   for (let i = 0; i < commonTrack.length; i++) {
@@ -226,14 +234,45 @@ function getPlayerRoute(playerId) {
   route.push(finishCells[playerId]);
 
   return route;
-};
+}
 
 function drawCentre() {
   const centreX = boardX + 6 * cellSize;
   const centreY = boardY + 6 * cellSize;
   const centreSize = 3 * cellSize;
 
-  r.DrawRectangle(centreX, centreY, centreSize, centreSize, r.GOLD);
+  const mid = {
+    x: centreX + centreSize / 2,
+    y: centreY + centreSize / 2,
+  };
+
+  r.DrawTriangle(
+    mid,
+    { x: centreX, y: centreY },
+    { x: centreX, y: centreY + centreSize },
+    r.RED,
+  );
+
+  r.DrawTriangle(
+    mid,
+    { x: centreX + centreSize, y: centreY },
+    { x: centreX, y: centreY },
+    r.GREEN,
+  );
+
+  r.DrawTriangle(
+    mid,
+    { x: centreX + centreSize, y: centreY + centreSize },
+    { x: centreX + centreSize, y: centreY },
+    r.BLUE,
+  );
+
+  r.DrawTriangle(
+    mid,
+    { x: centreX, y: centreY + centreSize },
+    { x: centreX + centreSize, y: centreY + centreSize },
+    r.YELLOW,
+  );
 
   r.DrawLine(
     centreX,

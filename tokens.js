@@ -19,25 +19,25 @@ const players = [
         id: 1,
         playerId: "red",
         status: "home",
-        stepsMoved: -1
+        stepsMoved: -1,
       },
       {
         id: 2,
         playerId: "red",
         status: "home",
-        stepsMoved: -1
+        stepsMoved: -1,
       },
       {
         id: 3,
         playerId: "red",
         status: "home",
-        stepsMoved: -1
+        stepsMoved: -1,
       },
       {
         id: 4,
         playerId: "red",
         status: "home",
-        stepsMoved: -1
+        stepsMoved: -1,
       },
     ],
   },
@@ -51,25 +51,25 @@ const players = [
         id: 1,
         playerId: "green",
         status: "home",
-        stepsMoved: -1
+        stepsMoved: -1,
       },
       {
         id: 2,
         playerId: "green",
         status: "home",
-        stepsMoved: -1
+        stepsMoved: -1,
       },
       {
         id: 3,
         playerId: "green",
         status: "home",
-        stepsMoved: -1
+        stepsMoved: -1,
       },
       {
         id: 4,
         playerId: "green",
         status: "home",
-        stepsMoved: -1
+        stepsMoved: -1,
       },
     ],
   },
@@ -83,25 +83,25 @@ const players = [
         id: 1,
         playerId: "blue",
         status: "home",
-        stepsMoved: -1
+        stepsMoved: -1,
       },
       {
         id: 2,
         playerId: "blue",
         status: "home",
-        stepsMoved: -1
+        stepsMoved: -1,
       },
       {
         id: 3,
         playerId: "blue",
         status: "home",
-        stepsMoved: -1
+        stepsMoved: -1,
       },
       {
         id: 4,
         playerId: "blue",
         status: "home",
-        stepsMoved: -1
+        stepsMoved: -1,
       },
     ],
   },
@@ -115,25 +115,25 @@ const players = [
         id: 1,
         playerId: "yellow",
         status: "home",
-        stepsMoved: -1
+        stepsMoved: -1,
       },
       {
         id: 2,
         playerId: "yellow",
         status: "home",
-        stepsMoved: -1
+        stepsMoved: -1,
       },
       {
         id: 3,
         playerId: "yellow",
         status: "home",
-        stepsMoved: -1
+        stepsMoved: -1,
       },
       {
         id: 4,
         playerId: "yellow",
         status: "home",
-        stepsMoved: -1
+        stepsMoved: -1,
       },
     ],
   },
@@ -141,7 +141,6 @@ const players = [
 
 function getTokenPosition(player, token) {
   const route = chart.getPlayerRoute(player.id);
-
   return route[token.stepsMoved];
 }
 
@@ -153,19 +152,19 @@ const homePositions = [
 ];
 
 const sub = {
-  "red": 0,
-  "yellow": 13,
-  "blue": 26,
-  "green": 36,
-}
+  red: 0,
+  yellow: 13,
+  blue: 26,
+  green: 36,
+};
 
 const SAFE_CELLS = chart.safeCells;
 
 function isSafeCell(row, col) {
-  return SAFE_CELLS.some(cell => cell.row === row && cell.col === col);
+  return SAFE_CELLS.some((cell) => cell.row === row && cell.col === col);
 }
 
-function checkAndCaptureOpponent(currentPlayer, movedToken) {
+function checkAndCaptureOpponent(currentPlayer, movedToken, kill) {
   if (movedToken.status !== "active") return;
 
   const targetCell = getTokenPosition(currentPlayer, movedToken);
@@ -178,7 +177,12 @@ function checkAndCaptureOpponent(currentPlayer, movedToken) {
       if (oppToken.status === "active") {
         const oppCell = getTokenPosition(opponent, oppToken);
 
-        if (oppCell && oppCell.row === targetCell.row && oppCell.col === targetCell.col) {
+        if (
+          oppCell &&
+          oppCell.row === targetCell.row &&
+          oppCell.col === targetCell.col
+        ) {
+          r.PlaySound(kill);
           oppToken.status = "home";
         }
       }
@@ -186,7 +190,7 @@ function checkAndCaptureOpponent(currentPlayer, movedToken) {
   }
 }
 
-function moveTokenOut(playerIndex, tokenIndex, diceValue) {
+function moveTokenOut(playerIndex, tokenIndex, diceValue, kill) {
   const player = players[playerIndex];
   const token = player.tokens[tokenIndex];
   const routeLength = chart.getPlayerRoute(player.id).length;
@@ -194,7 +198,7 @@ function moveTokenOut(playerIndex, tokenIndex, diceValue) {
   if (token.status === "home" && diceValue === 6) {
     token.stepsMoved = 0;
     token.status = "active";
-    checkAndCaptureOpponent(player, token);
+    checkAndCaptureOpponent(player, token, kill);
     return true;
   }
 
@@ -205,7 +209,7 @@ function moveTokenOut(playerIndex, tokenIndex, diceValue) {
       if (token.stepsMoved === routeLength - 1) {
         token.status = "finished";
       } else {
-        checkAndCaptureOpponent(player, token);
+        checkAndCaptureOpponent(player, token, kill);
       }
       return true;
     }
@@ -244,33 +248,28 @@ function drawTokens() {
       if (token.status === "home") {
         const [offsetX, offsetY] = homePositions[i];
 
-        drawHomeToken(
-          homeX + offsetX,
-          homeY + offsetY,
-          player.color,
-          token.id
-        );
-      }
-
-      else if (token.stepsMoved >= 0) {
+        drawHomeToken(homeX + offsetX, homeY + offsetY, player.color, token.id);
+      } else if (token.stepsMoved >= 0) {
         const cell = getTokenPosition(player, token);
         if (token.status === "active") {
           const x = chart.getCellCenter(cell.row, cell.col).x;
           const y = chart.getCellCenter(cell.row, cell.col).y;
-          drawBoardToken(x, y, player.color, token.id)
-        }
-        else {
-
-          const x = chart.getCellCenter(chart.FinishCells[player.id].row, chart.FinishCells[player.id].col).x;
-          const y = chart.getCellCenter(chart.FinishCells[player.id].row, chart.FinishCells[player.id].col).y;
-          drawFinishedToken(x, y, player.color, token.id)
+          drawBoardToken(x, y, player.color, token.id);
+        } else {
+          const x = chart.getCellCenter(
+            chart.FinishCells[player.id].row,
+            chart.FinishCells[player.id].col,
+          ).x;
+          const y = chart.getCellCenter(
+            chart.FinishCells[player.id].row,
+            chart.FinishCells[player.id].col,
+          ).y;
+          drawFinishedToken(x, y, player.color, token.id);
         }
       }
-
     }
   }
 }
-
 
 module.exports = {
   drawTokens,
