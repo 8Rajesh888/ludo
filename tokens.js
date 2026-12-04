@@ -74,38 +74,6 @@ const players = [
     ],
   },
   {
-    id: "yellow",
-    color: r.YELLOW,
-    homeRow: 9,
-    homeCol: 0,
-    tokens: [
-      {
-        id: 0,
-        playerId: "yellow",
-        status: "home",
-        stepsMoved: -1
-      },
-      {
-        id: 0,
-        playerId: "yellow",
-        status: "home",
-        stepsMoved: -1
-      },
-      {
-        id: 0,
-        playerId: "yellow",
-        status: "home",
-        stepsMoved: -1
-      },
-      {
-        id: 0,
-        playerId: "yellow",
-        status: "home",
-        stepsMoved: -1
-      },
-    ],
-  },
-  {
     id: "blue",
     color: r.BLUE,
     homeRow: 9,
@@ -137,6 +105,38 @@ const players = [
       },
     ],
   },
+  {
+    id: "yellow",
+    color: r.YELLOW,
+    homeRow: 9,
+    homeCol: 0,
+    tokens: [
+      {
+        id: 0,
+        playerId: "yellow",
+        status: "home",
+        stepsMoved: -1
+      },
+      {
+        id: 0,
+        playerId: "yellow",
+        status: "home",
+        stepsMoved: -1
+      },
+      {
+        id: 0,
+        playerId: "yellow",
+        status: "home",
+        stepsMoved: -1
+      },
+      {
+        id: 0,
+        playerId: "yellow",
+        status: "home",
+        stepsMoved: -1
+      },
+    ],
+  },
 ];
 
 function getTokenPosition(player, token) {
@@ -155,16 +155,28 @@ const homePositions = [
 function moveTokenOut(playerIndex, tokenIndex, diceValue) {
   const player = players[playerIndex];
   const token = player.tokens[tokenIndex];
+  const routeLength = chart.getPlayerRoute(player.id).length;
+
   if (token.status === "home" && diceValue === 6) {
     token.stepsMoved = 0;
     token.status = "active";
-  } else if (token.stepsMoved > 52) {
-    token.status = "finished";
+    return true;
   }
-  else if (token.status === "active") {
-    token.stepsMoved = token.stepsMoved + diceValue;
+
+  if (token.status === "active") {
+    const targetStep = token.stepsMoved + diceValue;
+    if (targetStep < routeLength) {
+      token.stepsMoved = targetStep;
+      if (token.stepsMoved === routeLength - 1) {
+        token.status = "finished";
+      }
+      return true;
+    }
   }
+
+  return false;
 }
+
 
 function drawHomeToken(x, y, color) {
   r.DrawCircle(x, y, 15, color);

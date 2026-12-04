@@ -133,6 +133,15 @@ function getCellCenter(row, col) {
   };
 }
 
+const drawStarCell = (cell) => {
+  r.DrawRing({ x: boardX + cell.col * cellSize + cellSize / 2, y: boardY + cell.row * cellSize + cellSize / 2 }, 12, 14, 0, 360, 0, r.BLACK);
+}
+
+
+const drawStarCells = () => {
+  starCells.forEach(drawStarCell)
+}
+
 function drawHome(row, col, color) {
   const x = boardX + col * cellSize;
   const y = boardY + row * cellSize;
@@ -249,6 +258,7 @@ module.exports = {
   drawCell,
   drawGrid,
   drawCentre,
+  drawStarCells,
   getCellCenter,
   getPlayerRoute,
 };

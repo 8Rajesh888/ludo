@@ -18,34 +18,59 @@ const setup = function () {
   return { game }
 };
 
-const draw = function () {
+const draw = function (w) {
   r.BeginDrawing();
   r.ClearBackground(r.WHITE);
 
   c.drawHomeLanes();
   c.drawGrid();
   c.drawHomes();
+  c.drawStarCells();
   c.drawCentre();
 
   d.drawDice();
   t.drawTokens();
 
   r.DrawText("LUDO", 310, 15, 25, r.BLACK);
-
+  r.DrawText(` Current Player : ${t.players[w.game.currentPlayerIndex].id.toUpperCase()}`, 500, 500, 15, t.players[w.game.currentPlayerIndex].color)
   r.EndDrawing();
 };
 
 const update = function (w) {
-  if (r.IsKeyPressed(r.KEY_SPACE)) {
-    w.game = g.update();
-    console.log(w.game);
+  d.updateDice(w.game);
+  const diceValue = d.getDiceValue();
+
+  if (r.IsKeyPressed(r.KEY_SPACE) && w.game.status === "rolling") {
+    w.game = g.startSelection();
   }
 
-  const diceValue = d.updateDice();
-  if (diceValue) {
-    t.moveTokenOut(w.game.currentPlayerIndex, 3, diceValue);
+  if (w.game.status === "select token") {
+    const currentPlayer = t.players[w.game.currentPlayerIndex];
+    const routeLength = c.getPlayerRoute(currentPlayer.id).length;
+
+    const canMove = currentPlayer.tokens.some(token => {
+      if (token.status === "home") return diceValue === 6;
+      if (token.status === "active") return token.stepsMoved + diceValue < routeLength;
+      return false;
+    });
+
+    if (!canMove) {
+      w.game = g.nextTurn(diceValue);
+      return;
+    }
+
+    const char = r.GetCharPressed();
+    if (char >= 49 && char <= 52) {
+      const tokenIndex = char - 49;
+      const moved = t.moveTokenOut(w.game.currentPlayerIndex, tokenIndex, diceValue);
+
+      if (moved) {
+        w.game = g.nextTurn(diceValue);
+      }
+    }
   }
 };
+
 
 const loop = function (w) {
   while (!r.WindowShouldClose()) {

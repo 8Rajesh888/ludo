@@ -50,8 +50,8 @@ function drawDice() {
   }
 }
 
-function updateDice() {
-  if (r.IsKeyPressed(r.KEY_SPACE)) {
+function updateDice(game) {
+  if (r.IsKeyPressed(r.KEY_SPACE) && game.status === "rolling") {
     diceValue = Math.floor(Math.random() * 6) + 1;
     return diceValue;
   }
