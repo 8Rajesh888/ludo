@@ -66,9 +66,15 @@ const commonTrack = [
 const startIndices = {
   red: 0,
   green: 13,
-  blue: 26,
-  yellow: 39,
+  blue: 25,
+  yellow: 38,
 };
+const FinishCells = {
+  red: { row: 7, col: 6 },
+  blue: { row: 7, col: 8 },
+  yellow: { row: 8, col: 7 },
+  green: { row: 6, col: 7 },
+}
 
 const homeLanes = {
   red: [
@@ -134,7 +140,7 @@ function getCellCenter(row, col) {
 }
 
 const drawStarCell = (cell) => {
-  r.DrawRing({ x: boardX + cell.col * cellSize + cellSize / 2, y: boardY + cell.row * cellSize + cellSize / 2 }, 12, 14, 0, 360, 0, r.BLACK);
+  r.DrawRing({ x: boardX + cell.col * cellSize + cellSize / 2, y: boardY + cell.row * cellSize + cellSize / 2 }, 12, 15, 0, 360, 0, r.GRAY);
 }
 
 
@@ -261,4 +267,5 @@ module.exports = {
   drawStarCells,
   getCellCenter,
   getPlayerRoute,
+  FinishCells,
 };

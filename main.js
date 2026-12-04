@@ -32,7 +32,7 @@ const draw = function (w) {
   t.drawTokens();
 
   r.DrawText("LUDO", 310, 15, 25, r.BLACK);
-  r.DrawText(` Current Player : ${t.players[w.game.currentPlayerIndex].id.toUpperCase()}`, 500, 500, 15, t.players[w.game.currentPlayerIndex].color)
+  drawGameStats(w);
   r.EndDrawing();
 };
 
@@ -90,3 +90,7 @@ const main = function () {
 };
 
 main();
+function drawGameStats(w) {
+  r.DrawText(`Player : ${t.players[w.game.currentPlayerIndex].id.toUpperCase()}`, 520, 20, 25, t.players[w.game.currentPlayerIndex].color);
+}
+
