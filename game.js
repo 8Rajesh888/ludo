@@ -1,6 +1,7 @@
 const game = {
     currentPlayerIndex: 0,
     status: "rolling",
+    gameOver: false,
 };
 
 const startSelection = () => {

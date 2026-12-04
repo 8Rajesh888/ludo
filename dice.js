@@ -42,7 +42,8 @@ const dice = {
 
 let diceValue = 1;
 
-function drawDice() {
+function drawDice(colour) {
+  r.DrawRectangle(dice.x, dice.y, dice.size, dice.size, colour)
   r.DrawRectangleLines(dice.x, dice.y, dice.size, dice.size, r.BLACK);
 
   for (const position of pipPositions[diceValue]) {
@@ -50,8 +51,9 @@ function drawDice() {
   }
 }
 
-function updateDice(game) {
+function updateDice(game, roll) {
   if (r.IsKeyPressed(r.KEY_SPACE) && game.status === "rolling") {
+    r.PlaySound(roll);
     diceValue = Math.floor(Math.random() * 6) + 1;
     return diceValue;
   }

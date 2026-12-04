@@ -152,6 +152,40 @@ const homePositions = [
   [128, 128],
 ];
 
+const sub = {
+  "red": 0,
+  "yellow": 13,
+  "blue": 26,
+  "green": 36,
+}
+
+const SAFE_CELLS = chart.safeCells;
+
+function isSafeCell(row, col) {
+  return SAFE_CELLS.some(cell => cell.row === row && cell.col === col);
+}
+
+function checkAndCaptureOpponent(currentPlayer, movedToken) {
+  if (movedToken.status !== "active") return;
+
+  const targetCell = getTokenPosition(currentPlayer, movedToken);
+  if (!targetCell || isSafeCell(targetCell.row, targetCell.col)) return;
+
+  for (const opponent of players) {
+    if (opponent.id === currentPlayer.id) continue;
+
+    for (const oppToken of opponent.tokens) {
+      if (oppToken.status === "active") {
+        const oppCell = getTokenPosition(opponent, oppToken);
+
+        if (oppCell && oppCell.row === targetCell.row && oppCell.col === targetCell.col) {
+          oppToken.status = "home";
+        }
+      }
+    }
+  }
+}
+
 function moveTokenOut(playerIndex, tokenIndex, diceValue) {
   const player = players[playerIndex];
   const token = player.tokens[tokenIndex];
@@ -160,6 +194,7 @@ function moveTokenOut(playerIndex, tokenIndex, diceValue) {
   if (token.status === "home" && diceValue === 6) {
     token.stepsMoved = 0;
     token.status = "active";
+    checkAndCaptureOpponent(player, token);
     return true;
   }
 
@@ -169,6 +204,8 @@ function moveTokenOut(playerIndex, tokenIndex, diceValue) {
       token.stepsMoved = targetStep;
       if (token.stepsMoved === routeLength - 1) {
         token.status = "finished";
+      } else {
+        checkAndCaptureOpponent(player, token);
       }
       return true;
     }
@@ -234,9 +271,6 @@ function drawTokens() {
   }
 }
 
-// for (const player of players) {
-//   console.log(player.id, player.tokens.length);
-// }
 
 module.exports = {
   drawTokens,

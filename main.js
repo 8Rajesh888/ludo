@@ -13,14 +13,16 @@ const setup = function () {
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(screen.width, screen.height, "Classic Ludo Game");
   r.SetTargetFPS(60);
-
+  r.InitAudioDevice();
   const game = g.game;
-  return { game }
+  const kill = r.LoadSound("/Users/akuratirajesh/workspace/ludo_game/ludo/psssssssssss.wav");
+  const roll = r.LoadSound("/Users/akuratirajesh/workspace/ludo_game/ludo/diceRolling.wav");
+  return { game, kill, roll }
 };
 
 const draw = function (w) {
   r.BeginDrawing();
-  r.ClearBackground(r.WHITE);
+  r.ClearBackground(r.GRAY);
 
   c.drawHomeLanes();
   c.drawGrid();
@@ -28,7 +30,7 @@ const draw = function (w) {
   c.drawStarCells();
   c.drawCentre();
 
-  d.drawDice();
+  d.drawDice(t.players[w.game.currentPlayerIndex].color);
   t.drawTokens();
 
   r.DrawText("LUDO", 310, 15, 25, r.BLACK);
@@ -37,7 +39,7 @@ const draw = function (w) {
 };
 
 const update = function (w) {
-  d.updateDice(w.game);
+  d.updateDice(w.game, w.roll);
   const diceValue = d.getDiceValue();
 
   if (r.IsKeyPressed(r.KEY_SPACE) && w.game.status === "rolling") {
@@ -69,6 +71,7 @@ const update = function (w) {
       }
     }
   }
+
 };
 
 
@@ -91,6 +94,9 @@ const main = function () {
 
 main();
 function drawGameStats(w) {
-  r.DrawText(`Player : ${t.players[w.game.currentPlayerIndex].id.toUpperCase()}`, 520, 20, 25, t.players[w.game.currentPlayerIndex].color);
+  r.DrawText(`RED: ${t.players[0].tokens.reduce((acc, t) => acc += t.status === "finished" ? 1 : 0, 0)}`, 520, 20, 25, t.players[0].color);
+  r.DrawText(`GREEN: ${t.players[1].tokens.reduce((acc, t) => acc += t.status === "finished" ? 1 : 0, 0)}`, 520, 50, 25, t.players[1].color);
+  r.DrawText(`BLUE: ${t.players[2].tokens.reduce((acc, t) => acc += t.status === "finished" ? 1 : 0, 0)}`, 520, 80, 25, t.players[2].color);
+  r.DrawText(`YELLOW: ${t.players[3].tokens.reduce((acc, t) => acc += t.status === "finished" ? 1 : 0, 0)}`, 520, 110, 25, t.players[3].color);
 }
 

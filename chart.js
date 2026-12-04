@@ -69,6 +69,7 @@ const startIndices = {
   blue: 25,
   yellow: 38,
 };
+
 const FinishCells = {
   red: { row: 7, col: 6 },
   blue: { row: 7, col: 8 },
@@ -159,7 +160,7 @@ function drawHome(row, col, color) {
     y + cellSize,
     4 * cellSize,
     4 * cellSize,
-    r.WHITE,
+    r.BLANK,
   );
 }
 
@@ -268,4 +269,5 @@ module.exports = {
   getCellCenter,
   getPlayerRoute,
   FinishCells,
+  safeCells,
 };
