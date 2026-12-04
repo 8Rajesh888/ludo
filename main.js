@@ -39,7 +39,6 @@ const update = function (w) {
   if (r.IsKeyPressed(r.KEY_SPACE)) {
     w.game = g.update();
     console.log(w.game);
-
   }
 
   const diceValue = d.updateDice();

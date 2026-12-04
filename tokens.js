@@ -199,9 +199,7 @@ function drawTokens() {
         if (token.status === "active") {
           const x = chart.getCellCenter(cell.row, cell.col).x;
           const y = chart.getCellCenter(cell.row, cell.col).y;
-
-          r.DrawCircle(x, y, 15, player.color);
-          r.DrawCircleLines(x, y, 15, r.BLACK);
+          drawBoardToken(x, y, player.color)
         }
       }
 
