@@ -164,7 +164,7 @@ function isSafeCell(row, col) {
   return SAFE_CELLS.some((cell) => cell.row === row && cell.col === col);
 }
 
-function checkAndCaptureOpponent(currentPlayer, movedToken, kill) {
+function checkAndCaptureOpponent(currentPlayer, movedToken, kill, w) {
   if (movedToken.status !== "active") return;
 
   const targetCell = getTokenPosition(currentPlayer, movedToken);
@@ -184,13 +184,14 @@ function checkAndCaptureOpponent(currentPlayer, movedToken, kill) {
         ) {
           r.PlaySound(kill);
           oppToken.status = "home";
+          w.game.message = `Player ${currentPlayer.id} captured a token!`;
         }
       }
     }
   }
 }
 
-function moveTokenOut(playerIndex, tokenIndex, diceValue, kill) {
+function moveTokenOut(playerIndex, tokenIndex, diceValue, kill, w) {
   const player = players[playerIndex];
   const token = player.tokens[tokenIndex];
   const routeLength = chart.getPlayerRoute(player.id).length;
@@ -198,7 +199,8 @@ function moveTokenOut(playerIndex, tokenIndex, diceValue, kill) {
   if (token.status === "home" && diceValue === 6) {
     token.stepsMoved = 0;
     token.status = "active";
-    checkAndCaptureOpponent(player, token, kill);
+    w.game.message = `Player ${player.id}'s token ${token.id} started journey.`;
+    checkAndCaptureOpponent(player, token, kill, w);
     return true;
   }
 
@@ -206,10 +208,12 @@ function moveTokenOut(playerIndex, tokenIndex, diceValue, kill) {
     const targetStep = token.stepsMoved + diceValue;
     if (targetStep < routeLength) {
       token.stepsMoved = targetStep;
+      w.game.message = `Player ${player.id} moved token ${token.id}.`;
       if (token.stepsMoved === routeLength - 1) {
         token.status = "finished";
+        w.game.message = `Player ${player.id}'s token ${token.id} reached home!`;
       } else {
-        checkAndCaptureOpponent(player, token, kill);
+        checkAndCaptureOpponent(player, token, kill, w);
       }
       return true;
     }

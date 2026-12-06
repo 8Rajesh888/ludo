@@ -15,6 +15,7 @@ const commonTrack = [
   { row: 6, col: 3 },
   { row: 6, col: 4 },
   { row: 6, col: 5 },
+  { row: 5, col: 5 },
   { row: 5, col: 6 },
   { row: 4, col: 6 },
   { row: 3, col: 6 },
@@ -28,11 +29,13 @@ const commonTrack = [
   { row: 3, col: 8 },
   { row: 4, col: 8 },
   { row: 5, col: 8 },
+  { row: 5, col: 9 },
   { row: 6, col: 9 },
   { row: 6, col: 10 },
   { row: 6, col: 11 },
   { row: 6, col: 12 },
   { row: 6, col: 13 },
+  { row: 6, col: 14 },
   { row: 7, col: 14 },
   { row: 8, col: 14 },
   { row: 8, col: 13 },
@@ -40,6 +43,7 @@ const commonTrack = [
   { row: 8, col: 11 },
   { row: 8, col: 10 },
   { row: 8, col: 9 },
+  { row: 9, col: 9 },
   { row: 9, col: 8 },
   { row: 10, col: 8 },
   { row: 11, col: 8 },
@@ -53,6 +57,7 @@ const commonTrack = [
   { row: 11, col: 6 },
   { row: 10, col: 6 },
   { row: 9, col: 6 },
+  { row: 9, col: 5 },
   { row: 8, col: 5 },
   { row: 8, col: 4 },
   { row: 8, col: 3 },
@@ -65,9 +70,16 @@ const commonTrack = [
 
 const startIndices = {
   red: 0,
-  green: 13,
-  blue: 25,
-  yellow: 38,
+  green: 14,
+  blue: 28,
+  yellow: 42,
+};
+
+const entryCells = {
+  red: { row: 7, col: 0 },
+  green: { row: 0, col: 7 },
+  blue: { row: 7, col: 14 },
+  yellow: { row: 14, col: 7 },
 };
 
 const FinishCells = {
@@ -217,7 +229,6 @@ function drawHomeLanes() {
     drawCell(row, 7, r.YELLOW);
   }
 }
-
 function getPlayerRoute(playerId) {
   const startIndex = startIndices[playerId];
   const homeLane = homeLanes[playerId];
@@ -229,8 +240,8 @@ function getPlayerRoute(playerId) {
     route.push(commonTrack[index]);
   }
 
+  route.push(entryCells[playerId]);
   route.push(...homeLane);
-
   route.push(finishCells[playerId]);
 
   return route;
@@ -309,4 +320,5 @@ module.exports = {
   getPlayerRoute,
   FinishCells,
   safeCells,
+  entryCells
 };

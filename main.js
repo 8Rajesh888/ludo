@@ -15,12 +15,8 @@ const setup = function () {
   r.SetTargetFPS(60);
   r.InitAudioDevice();
   const game = g.game;
-  const kill = r.LoadSound(
-    "/Users/akuratirajesh/workspace/ludo_game/ludo/psssssssssss.wav",
-  );
-  const roll = r.LoadSound(
-    "/Users/akuratirajesh/workspace/ludo_game/ludo/diceRolling.wav",
-  );
+  const kill = r.LoadSound("./psssssssssss.wav");
+  const roll = r.LoadSound("./diceRolling.wav");
   return { game, kill, roll };
 };
 
@@ -81,6 +77,7 @@ const update = function (w) {
           tokenIndex,
           diceValue,
           w.kill,
+          w
         );
 
         if (moved) {
@@ -134,6 +131,8 @@ function drawGameStats(w) {
   r.DrawText(`GREEN: ${greenTokens}`, 520, 50, 25, t.players[1].color);
   r.DrawText(`BLUE: ${blueTokens}`, 520, 80, 25, t.players[2].color);
   r.DrawText(`YELLOW: ${yellowTokens}`, 520, 110, 25, t.players[3].color);
+
+  r.DrawText(w.game.message, 520, 160, 20, r.BLACK);
 
   if (w.game.gameOver) {
     const index = [redTokens, greenTokens, blueTokens, yellowTokens].indexOf(4);
